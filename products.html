@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Coffee — 產品</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ✅ 把你的 GTM container snippet 貼在這裡 -->
+  <!-- GTM HEAD SNIPPET -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f5f0e8; --brown: #3b2314; --amber: #c87941;
+      --light: #faf8f4; --text: #2a1a0e;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem; background: var(--brown);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.5rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+
+    .page-header {
+      background: var(--brown); padding: 4rem;
+      text-align: center;
+    }
+    .page-header h1 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 2.8rem; margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(245,240,232,0.7); font-weight: 300; }
+
+    .filter-bar {
+      display: flex; gap: 1rem; padding: 2rem 4rem; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59,35,20,0.1);
+    }
+    .filter-btn {
+      padding: 0.5rem 1.2rem; border: 1.5px solid var(--brown);
+      background: transparent; color: var(--brown); cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      letter-spacing: 0.05em; transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--brown); color: var(--cream); }
+
+    .products-section { padding: 3rem 4rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+    .product-card {
+      background: var(--light); overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(59,35,20,0.12); }
+    .card-img {
+      height: 220px; background: var(--brown);
+      display: flex; align-items: center; justify-content: center; font-size: 5rem;
+      position: relative;
+    }
+    .badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--amber); color: white;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.3rem 0.6rem;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-origin { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.4rem; }
+    .card-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown); margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.85rem; color: #7a5a42; margin-bottom: 0.75rem; font-weight: 300; line-height: 1.6; }
+    .flavor-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .tag { background: rgba(200,121,65,0.12); color: var(--amber);
+      font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 20px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .card-price { font-size: 1.15rem; font-weight: 500; color: var(--brown); }
+    .card-price .old { font-size: 0.8rem; color: #aaa; text-decoration: line-through; margin-left: 0.4rem; font-weight: 300; }
+    .btn-add {
+      padding: 0.6rem 1.2rem; background: var(--brown); color: var(--cream);
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: var(--amber); }
+
+    footer { background: #1e0f08; color: rgba(245,240,232,0.6); text-align: center; padding: 2rem; font-size: 0.85rem; }
+    footer a { color: var(--amber); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-header, .products-section, .filter-bar { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ GTM BODY SNIPPET -->
+
+  <nav>
+    <a href="index.html" class="logo">☕ Lumina Coffee</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html" class="active">產品</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>精品咖啡豆</h1>
+    <p>全系列嚴選單品，直送產地</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">全部</button>
+    <button class="filter-btn" onclick="filterProducts('africa', this)">非洲</button>
+    <button class="filter-btn" onclick="filterProducts('america', this)">美洲</button>
+    <button class="filter-btn" onclick="filterProducts('asia', this)">亞洲</button>
+  </div>
+
+  <section class="products-section">
+    <div class="products-grid" id="products-grid">
+
+      <div class="product-card" data-region="africa">
+        <div class="card-img">🌿
+          <span class="badge">暢銷</span>
+        </div>
+        <div class="card-body">
+          <p class="card-origin">衣索比亞 · 耶加雪菲</p>
+          <h3 class="card-name">日曬耶加 G1</h3>
+          <p class="card-desc">藍莓與熱帶水果的奔放香氣，日曬處理帶來天然的葡萄酒感。</p>
+          <div class="flavor-tags">
+            <span class="tag">藍莓</span><span class="tag">茉莉</span><span class="tag">熱帶水果</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$580 <span class="old">NT$650</span></p>
+            <button class="btn-add" onclick="addToCart('日曬耶加 G1', 580)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-region="africa">
+        <div class="card-img">☀️</div>
+        <div class="card-body">
+          <p class="card-origin">衣索比亞 · 古吉</p>
+          <h3 class="card-name">水洗古吉 Natural</h3>
+          <p class="card-desc">柑橘與紅茶的清爽酸質，水洗處理使口感更加乾淨明亮。</p>
+          <div class="flavor-tags">
+            <span class="tag">柑橘</span><span class="tag">紅茶</span><span class="tag">蜂蜜</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$540</p>
+            <button class="btn-add" onclick="addToCart('水洗古吉 Natural', 540)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-region="america">
+        <div class="card-img">🏔️</div>
+        <div class="card-body">
+          <p class="card-origin">哥倫比亞 · 薇拉省</p>
+          <h3 class="card-name">薇拉省 水洗</h3>
+          <p class="card-desc">焦糖與黑巧克力的均衡口感，中高烘焙帶出堅果甜香。</p>
+          <div class="flavor-tags">
+            <span class="tag">焦糖</span><span class="tag">黑巧克力</span><span class="tag">堅果</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$520</p>
+            <button class="btn-add" onclick="addToCart('薇拉省 水洗', 520)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-region="america">
+        <div class="card-img">🌺
+          <span class="badge">限量</span>
+        </div>
+        <div class="card-body">
+          <p class="card-origin">巴拿馬 · 翡翠莊園</p>
+          <h3 class="card-name">翡翠莊園 瑰夏</h3>
+          <p class="card-desc">稀有瑰夏品種，桃子、芒果與茉莉花的迷人香氣，層次無比豐富。</p>
+          <div class="flavor-tags">
+            <span class="tag">桃子</span><span class="tag">芒果</span><span class="tag">茉莉</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$1,280 <span class="old">NT$1,500</span></p>
+            <button class="btn-add" onclick="addToCart('翡翠莊園 瑰夏', 1280)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-region="america">
+        <div class="card-img">🍫</div>
+        <div class="card-body">
+          <p class="card-origin">瓜地馬拉 · 安提瓜</p>
+          <h3 class="card-name">安提瓜 深焙</h3>
+          <p class="card-desc">煙燻與黑糖的深沉風味，全身濃郁醇厚，適合手沖或義式。</p>
+          <div class="flavor-tags">
+            <span class="tag">煙燻</span><span class="tag">黑糖</span><span class="tag">可可</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$480</p>
+            <button class="btn-add" onclick="addToCart('安提瓜 深焙', 480)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-region="asia">
+        <div class="card-img">🌸</div>
+        <div class="card-body">
+          <p class="card-origin">台灣 · 阿里山</p>
+          <h3 class="card-name">阿里山 高山豆</h3>
+          <p class="card-desc">台灣在地精品，高海拔帶來細緻酸質，甜感明顯如烏龍茶香。</p>
+          <div class="flavor-tags">
+            <span class="tag">烏龍茶</span><span class="tag">龍眼</span><span class="tag">花香</span>
+          </div>
+          <div class="card-footer">
+            <p class="card-price">NT$720</p>
+            <button class="btn-add" onclick="addToCart('阿里山 高山豆', 720)">加入購物車</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Lumina Coffee｜這是 GTM 練習用假網站 ·
+      <a href="https://www.analyticsmania.com/" target="_blank">Analytics Mania</a>
+    </p>
+  </footer>
+
+  <script>
+    // ✅ 這些 dataLayer.push 是 GTM 練習的重點！
+    // 可以在 GTM 裡建 Custom Event trigger 來捕捉這些事件
+
+    function addToCart(productName, price) {
+      // 推送 add_to_cart 事件到 dataLayer
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'add_to_cart',
+        ecommerce: {
+          currency: 'TWD',
+          value: price,
+          items: [{
+            item_name: productName,
+            price: price,
+            quantity: 1
+          }]
+        }
+      });
+      alert('已加入購物車：' + productName + '（dataLayer 已觸發，去 GTM Preview 看看！）');
+    }
+
+    function filterProducts(region, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.style.display = (region === 'all' || card.dataset.region === region) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

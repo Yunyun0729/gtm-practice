@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Coffee — 聯絡我們</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ✅ 把你的 GTM container snippet 貼在這裡 -->
+  <!-- GTM HEAD SNIPPET -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --cream: #f5f0e8; --brown: #3b2314; --amber: #c87941; --light: #faf8f4; --text: #2a1a0e; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem; background: var(--brown); position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.5rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+
+    .page-header { background: var(--brown); padding: 4rem; text-align: center; }
+    .page-header h1 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 2.8rem; margin-bottom: 0.5rem; }
+    .page-header p { color: rgba(245,240,232,0.7); font-weight: 300; }
+
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      max-width: 1100px; margin: 5rem auto; gap: 5rem; padding: 0 4rem;
+    }
+
+    .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--brown); margin-bottom: 1.5rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber); margin-bottom: 0.25rem; }
+    .info-value { font-size: 0.95rem; color: var(--text); font-weight: 300; line-height: 1.6; }
+
+    .divider { border: none; border-top: 1px solid rgba(59,35,20,0.15); margin: 2rem 0; }
+
+    .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-btn {
+      padding: 0.5rem 1rem; border: 1.5px solid var(--brown);
+      color: var(--brown); text-decoration: none; font-size: 0.8rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--brown); color: var(--cream); }
+
+    /* FORM */
+    .contact-form-wrap { }
+    .contact-form-wrap h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--brown); margin-bottom: 0.4rem; }
+    .form-sub { color: #7a5a42; font-size: 0.9rem; font-weight: 300; margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    label { display: block; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); margin-bottom: 0.5rem; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; padding: 0.85rem 1rem;
+      border: 1.5px solid rgba(59,35,20,0.2); background: var(--light);
+      color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+    textarea { resize: vertical; min-height: 130px; }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%233b2314' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+    .checkbox-group { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .checkbox-group input[type="checkbox"] { width: auto; margin-top: 0.2rem; flex-shrink: 0; }
+    .checkbox-group label { font-size: 0.85rem; letter-spacing: 0; text-transform: none; font-weight: 300; color: #5a3e2b; }
+
+    .submit-btn {
+      width: 100%; padding: 1rem; background: var(--brown); color: var(--cream);
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--amber); }
+
+    /* SUCCESS STATE */
+    .success-msg {
+      display: none; background: #e8f5e9; border: 1.5px solid #4caf50;
+      padding: 1.5rem; margin-top: 1.5rem; text-align: center;
+    }
+    .success-msg h3 { color: #2e7d32; margin-bottom: 0.5rem; }
+    .success-msg p { color: #388e3c; font-size: 0.9rem; font-weight: 300; }
+
+    footer { background: #1e0f08; color: rgba(245,240,232,0.6); text-align: center; padding: 2rem; font-size: 0.85rem; margin-top: 5rem; }
+    footer a { color: var(--amber); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .page-header { padding: 3rem 1.5rem; }
+      .contact-layout { grid-template-columns: 1fr; padding: 0 1.5rem; margin: 3rem auto; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ GTM BODY SNIPPET -->
+
+  <nav>
+    <a href="index.html" class="logo">☕ Lumina Coffee</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">產品</a></li>
+      <li><a href="contact.html" class="active">聯絡我們</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>聯絡我們</h1>
+    <p>有任何問題或合作意向，歡迎來訊</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>找到我們</h2>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div>
+          <p class="info-label">地址</p>
+          <p class="info-value">台北市大安區復興南路一段 1 號<br>（這是假地址，GTM 練習用）</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📧</span>
+        <div>
+          <p class="info-label">Email</p>
+          <p class="info-value">hello@luminacoffee.fake</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📞</span>
+        <div>
+          <p class="info-label">電話</p>
+          <p class="info-value">+886 2 1234 5678</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <div>
+          <p class="info-label">營業時間</p>
+          <p class="info-value">週一至週五 09:00–18:00<br>週六 10:00–16:00</p>
+        </div>
+      </div>
+      <hr class="divider">
+      <p class="info-label" style="margin-bottom:0.75rem">追蹤我們</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" onclick="trackSocial('Instagram')">IG</a>
+        <a href="#" class="social-btn" onclick="trackSocial('Facebook')">FB</a>
+        <a href="#" class="social-btn" onclick="trackSocial('Line')">Line</a>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h2>傳送訊息</h2>
+      <p class="form-sub">我們通常在 1–2 個工作天內回覆</p>
+
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">姓名 *</label>
+            <input type="text" id="name" name="name" placeholder="王小明" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="hello@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">主旨</label>
+          <select id="subject" name="subject">
+            <option value="">請選擇...</option>
+            <option value="order">訂單查詢</option>
+            <option value="wholesale">批發合作</option>
+            <option value="subscription">訂閱方案</option>
+            <option value="other">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">內容 *</label>
+          <textarea id="message" name="message" placeholder="請輸入您的問題或需求..." required></textarea>
+        </div>
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="newsletter" name="newsletter">
+            <label for="newsletter">訂閱電子報，接收最新優惠與咖啡知識</label>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">送出訊息</button>
+      </div>
+
+      <div class="success-msg" id="success-msg">
+        <h3>✅ 訊息已送出！</h3>
+        <p>感謝您的來訊，我們將盡快回覆。<br>
+        <small style="opacity:0.7">（GTM 練習：form_submit 事件已推送至 dataLayer）</small></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Lumina Coffee｜這是 GTM 練習用假網站 ·
+      <a href="https://www.analyticsmania.com/" target="_blank">Analytics Mania</a>
+    </p>
+  </footer>
+
+  <script>
+    // ✅ GTM 練習重點：表單送出事件
+    function submitForm() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      if (!name || !email || !message) {
+        alert('請填寫必填欄位（姓名、Email、內容）');
+        return;
+      }
+
+      // 推送 form_submit 事件到 dataLayer
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'form_submit',
+        form_name: 'contact_form',
+        form_subject: document.getElementById('subject').value || 'not_selected',
+        newsletter_opt_in: document.getElementById('newsletter').checked
+      });
+
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    }
+
+    // ✅ GTM 練習：社群連結點擊事件
+    function trackSocial(platform) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'social_click',
+        social_platform: platform
+      });
+    }
+  </script>
+</body>
+</html>

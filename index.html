@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumina Coffee — 首頁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- ✅ 把你的 GTM container snippet 貼在這裡 -->
+  <!-- GTM HEAD SNIPPET -->
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --brown: #3b2314;
+      --amber: #c87941;
+      --light: #faf8f4;
+      --text: #2a1a0e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: var(--brown);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream);
+      font-size: 1.5rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 85vh;
+      align-items: center;
+    }
+    .hero-text {
+      padding: 5rem 4rem;
+    }
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #5a3e2b;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: var(--brown);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--amber); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--brown);
+      color: var(--brown);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: var(--brown); color: var(--cream); }
+
+    .hero-image {
+      background: var(--brown);
+      height: 100%;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200,121,65,0.3) 0%, transparent 70%);
+    }
+
+    /* PRODUCTS PREVIEW */
+    .section { padding: 5rem 4rem; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: #7a5a42;
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--light);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(59,35,20,0.12); }
+    .card-img {
+      height: 200px;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .card-body { padding: 1.5rem; }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+    .card-desc { font-size: 0.85rem; color: #7a5a42; margin-bottom: 1rem; font-weight: 300; }
+    .card-price { font-size: 1.1rem; font-weight: 500; color: var(--amber); }
+    .card-price span { font-size: 0.8rem; color: #aaa; text-decoration: line-through; margin-left: 0.5rem; font-weight: 300; }
+
+    /* BANNER */
+    .banner {
+      background: var(--brown);
+      padding: 5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+    .banner-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .banner-text { color: rgba(245,240,232,0.7); font-weight: 300; max-width: 500px; }
+    .btn-light { background: var(--cream); color: var(--brown); }
+    .btn-light:hover { background: var(--amber); color: var(--cream); }
+
+    /* FOOTER */
+    footer {
+      background: #1e0f08;
+      color: rgba(245,240,232,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { min-height: 300px; }
+      .hero-text { padding: 3rem 1.5rem; }
+      .section { padding: 3rem 1.5rem; }
+      .product-grid { grid-template-columns: 1fr; }
+      .banner { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ GTM BODY SNIPPET (貼在 <body> 開頭) -->
+
+  <nav>
+    <a href="index.html" class="logo">☕ Lumina Coffee</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="products.html">產品</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">精品單品咖啡</p>
+      <h1 class="hero-title">每一杯，<br>都是旅行</h1>
+      <p class="hero-desc">我們從衣索比亞、哥倫比亞、日曬耶加雪菲直接採購，帶給你最純粹的產地風味。</p>
+      <a href="products.html" class="btn">探索產品</a>
+      <a href="contact.html" class="btn btn-outline">聯絡我們</a>
+    </div>
+    <div class="hero-image">☕</div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">本月精選</h2>
+    <p class="section-sub">嚴選三款最受歡迎的配方</p>
+    <div class="product-grid">
+      <div class="product-card" onclick="location.href='products.html'">
+        <div class="card-img">🌿</div>
+        <div class="card-body">
+          <h3 class="card-name">衣索比亞 日曬耶加</h3>
+          <p class="card-desc">藍莓、茉莉花、熱帶水果的層次風味，日曬處理帶來濃郁果香。</p>
+          <p class="card-price">NT$580 <span>NT$650</span></p>
+        </div>
+      </div>
+      <div class="product-card" onclick="location.href='products.html'">
+        <div class="card-img">🏔️</div>
+        <div class="card-body">
+          <h3 class="card-name">哥倫比亞 薇拉省</h3>
+          <p class="card-desc">焦糖、黑巧克力、堅果，均衡厚實的口感，適合每天飲用。</p>
+          <p class="card-price">NT$520</p>
+        </div>
+      </div>
+      <div class="product-card" onclick="location.href='products.html'">
+        <div class="card-img">🌺</div>
+        <div class="card-body">
+          <h3 class="card-name">巴拿馬 翡翠莊園</h3>
+          <p class="card-desc">稀有瑰夏品種，桃子、芒果、茉莉花的迷人香氣令人難忘。</p>
+          <p class="card-price">NT$1,280 <span>NT$1,500</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div>
+      <h2 class="banner-title">訂閱月配計劃，省 15%</h2>
+      <p class="banner-text">每月自動配送你最愛的咖啡豆，不用擔心斷貨，隨時可暫停或取消。</p>
+    </div>
+    <a href="contact.html" class="btn btn-light">立即訂閱</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Lumina Coffee｜這是 GTM 練習用假網站 ·
+      <a href="https://www.analyticsmania.com/" target="_blank">Analytics Mania</a>
+    </p>
+  </footer>
+
+</body>
+</html>
